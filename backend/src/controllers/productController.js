@@ -52,7 +52,7 @@ exports.getProducts = asyncHandler(async (req, res) => {
 });
 
 exports.getProduct = asyncHandler(async (req, res) => {
-  const { rows } = await query(`${BASE_SELECT} WHERE p.id=$1 OR p.slug=$1`, [req.params.id]);
+  const { rows } = await query(`${BASE_SELECT} WHERE p.id::text=$1 OR p.slug=$1`, [req.params.id]);
   if (!rows.length) return res.status(404).json({ success: false, message: 'Produit introuvable' });
   res.json({ success: true, data: rows[0] });
 });

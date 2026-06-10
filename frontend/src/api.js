@@ -46,3 +46,17 @@ export const fetchHealth = () => request('/health');
 export const fetchCategories = () => request('/categories');
 export const fetchProducts = (page = 1, limit = 12) => request(`/products?page=${page}&limit=${limit}`);
 export const getProductById = (id) => request(`/products/${id}`);
+
+export const createOrder = (token, items, delivery_address, delivery_city, delivery_phone, payment_method, notes) =>
+  request('/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    token,
+    body: JSON.stringify({ items, delivery_address, delivery_city, delivery_phone, payment_method, notes }),
+  });
+
+export const fetchMyOrders = (token, page = 1, limit = 10) =>
+  request(`/orders/mine?page=${page}&limit=${limit}`, { token });
+
+export const getOrder = (token, id) =>
+  request(`/orders/${id}`, { token });

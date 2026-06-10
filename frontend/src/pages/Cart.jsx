@@ -1,12 +1,14 @@
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 
 function Cart() {
   const { items, total, updateQuantity, removeFromCart, clearCart } = useCart();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
-  const canCheckout = items.length > 0;
+  const canCheckout = items.length > 0 && user;
   const formattedTotal = useMemo(
     () => total.toLocaleString('fr-FR', { style: 'currency', currency: 'XOF' }),
     [total]
@@ -50,7 +52,15 @@ function Cart() {
             </div>
             <div className="cart-actions">
               <button className="secondary-button" onClick={clearCart}>Vider le panier</button>
-              <button disabled={!canCheckout}>Passer à la caisse</button>
+              {user ? (
+                <Link to="/checkout" className="primary-button">
+                  Passer à la caisse
+                </Link>
+              ) : (
+                <button onClick={() => navigate('/login')} className="primary-button">
+                  Se connecter pour passer commande
+                </button>
+              )}
             </div>
           </div>
         </>
