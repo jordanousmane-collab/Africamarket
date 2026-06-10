@@ -11,12 +11,20 @@ async function request(path, options = {}) {
     headers,
   });
 
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(errorText || 'Erreur API');
+  const text = await response.text();
+  let data;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = null;
   }
 
-  return response.json();
+  if (!response.ok) {
+    const message = data?.message || data?.error || text || 'Erreur API';
+    throw new Error(message);
+  }
+
+  return data;
 }
 
 export const login = (email, password) =>
