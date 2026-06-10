@@ -11,7 +11,7 @@ function Checkout() {
   const [delivery_address, setDeliveryAddress] = useState('');
   const [delivery_city, setDeliveryCity] = useState('');
   const [delivery_phone, setDeliveryPhone] = useState(user?.phone || '');
-  const [payment_method, setPaymentMethod] = useState('card');
+  const [payment_method, setPaymentMethod] = useState('card_payment');
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -115,8 +115,8 @@ function Checkout() {
           <label>
             <input
               type="radio"
-              value="card"
-              checked={payment_method === 'card'}
+              value="card_payment"
+              checked={payment_method === 'card_payment'}
               onChange={(e) => setPaymentMethod(e.target.value)}
             />
             Carte bancaire
@@ -124,8 +124,8 @@ function Checkout() {
           <label>
             <input
               type="radio"
-              value="transfer"
-              checked={payment_method === 'transfer'}
+              value="bank_transfer"
+              checked={payment_method === 'bank_transfer'}
               onChange={(e) => setPaymentMethod(e.target.value)}
             />
             Virement bancaire
@@ -133,8 +133,8 @@ function Checkout() {
           <label>
             <input
               type="radio"
-              value="cash"
-              checked={payment_method === 'cash'}
+              value="cash_on_delivery"
+              checked={payment_method === 'cash_on_delivery'}
               onChange={(e) => setPaymentMethod(e.target.value)}
             />
             Paiement à la livraison
