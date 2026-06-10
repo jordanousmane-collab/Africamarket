@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { fetchProducts } from '../api';
 import Card from '../components/Card';
 
@@ -18,11 +19,12 @@ function Products() {
       {error ? <div className="error-box">Erreur : {error}</div> : null}
       <div className="grid">
         {products.map((product) => (
-          <Card
-            key={product.id}
-            title={product.name}
-            description={`Prix: ${product.price} FCFA · Catégorie: ${product.category_name}`}
-          />
+          <Link key={product.id} to={`/products/${product.id}`} className="product-card-link">
+            <Card
+              title={product.name}
+              description={`Prix: ${product.price.toLocaleString('fr-FR')} FCFA · Catégorie: ${product.category_name}`}
+            />
+          </Link>
         ))}
       </div>
     </section>
