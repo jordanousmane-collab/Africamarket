@@ -38,7 +38,8 @@ function ProductDetail() {
           <p>{product.description}</p>
           <p><strong>Catégorie:</strong> {product.category_name || 'Inconnue'}</p>
           <p><strong>Prix:</strong> {product.price.toLocaleString('fr-FR', { style: 'currency', currency: 'XOF' })}</p>
-          <p><strong>Quantité disponible:</strong> {product.quantity}</p>
+          <p><strong>Stock disponible:</strong> {product.stock ?? 'N/A'}</p>
+          <p><strong>Unité:</strong> {product.unit || 'pièce'}</p>
           <button onClick={() => addToCart(product)}>Ajouter au panier</button>
         </div>
         <div className="product-detail-meta">
