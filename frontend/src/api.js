@@ -47,6 +47,15 @@ export const fetchCategories = () => request('/categories');
 export const fetchProducts = (page = 1, limit = 12) => request(`/products?page=${page}&limit=${limit}`);
 export const getProductById = (id) => request(`/products/${id}`);
 
+export const fetchProductReviews = (productId) => request(`/reviews/product/${productId}`);
+export const submitReview = (token, productId, orderId, rating, comment) =>
+  request('/reviews', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    token,
+    body: JSON.stringify({ product_id: productId, order_id: orderId, rating, comment }),
+  });
+
 export const createOrder = (token, items, delivery_address, delivery_city, delivery_phone, payment_method, notes) =>
   request('/orders', {
     method: 'POST',

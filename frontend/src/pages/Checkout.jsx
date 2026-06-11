@@ -11,7 +11,7 @@ function Checkout() {
   const [delivery_address, setDeliveryAddress] = useState('');
   const [delivery_city, setDeliveryCity] = useState('');
   const [delivery_phone, setDeliveryPhone] = useState(user?.phone || '');
-  const [payment_method, setPaymentMethod] = useState('card_payment');
+  const [payment_method, setPaymentMethod] = useState('carte_bancaire');
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -87,6 +87,7 @@ function Checkout() {
             Adresse de livraison
             <input
               type="text"
+              name="delivery_address"
               value={delivery_address}
               onChange={(e) => setDeliveryAddress(e.target.value)}
               required
@@ -96,6 +97,7 @@ function Checkout() {
             Ville
             <input
               type="text"
+              name="delivery_city"
               value={delivery_city}
               onChange={(e) => setDeliveryCity(e.target.value)}
               required
@@ -105,6 +107,7 @@ function Checkout() {
             Téléphone de livraison
             <input
               type="tel"
+              name="delivery_phone"
               value={delivery_phone}
               onChange={(e) => setDeliveryPhone(e.target.value)}
               required
@@ -115,8 +118,9 @@ function Checkout() {
           <label>
             <input
               type="radio"
-              value="card_payment"
-              checked={payment_method === 'card_payment'}
+              name="payment_method"
+              value="carte_bancaire"
+              checked={payment_method === 'carte_bancaire'}
               onChange={(e) => setPaymentMethod(e.target.value)}
             />
             Carte bancaire
@@ -124,17 +128,29 @@ function Checkout() {
           <label>
             <input
               type="radio"
-              value="bank_transfer"
-              checked={payment_method === 'bank_transfer'}
+              name="payment_method"
+              value="orange_money"
+              checked={payment_method === 'orange_money'}
               onChange={(e) => setPaymentMethod(e.target.value)}
             />
-            Virement bancaire
+            Orange Money
           </label>
           <label>
             <input
               type="radio"
-              value="cash_on_delivery"
-              checked={payment_method === 'cash_on_delivery'}
+              name="payment_method"
+              value="wave"
+              checked={payment_method === 'wave'}
+              onChange={(e) => setPaymentMethod(e.target.value)}
+            />
+            Wave
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="payment_method"
+              value="cash"
+              checked={payment_method === 'cash'}
               onChange={(e) => setPaymentMethod(e.target.value)}
             />
             Paiement à la livraison
@@ -143,6 +159,7 @@ function Checkout() {
           <label>
             Notes (optionnel)
             <textarea
+              name="notes"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows="3"
